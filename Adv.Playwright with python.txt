@@ -109,21 +109,96 @@ API testing fixtures: Playwright
 
 Day2 - checklist
 ----------------
-1. conftest - use of APIRequestContext
-2. How to execute in order - prioritization
-3. parameterization 
+1. conftest - use of APIRequestContext...
+1a. create an delete an item in the cart...
+2. How to execute in order - prioritization...
+3. parameterization...
+3a. create an order - token 
 4. Authentication concepts - 
 5. end to end execution
 6. Allure reports execution
-7. How to integrate this with mcp server and create a script
-8. how to use GitHub mcp server and commit and push project 
+7. how to use GitHub mcp server and commit and push project and pull
+8. How to integrate this with playwright-mcp server and create a script
 
 
 
 
+grocery>pytest status/test_status.py -s
+or
+grocery>pytest status -s
+
+create an order of execution
+---------------------------------------
+cmd>python -m pip install pytest-order
 
 
 
+basic -
+bearer -
+oauth
+api key auth
+
+
+create dendencies
+---------------------
+
+cmd>python -m pip install pytest-dependency
+
+
+Generate allure reports
+------------------------
+
+cmd > python -m pip install allure-pytest
+
+after installation if you want to generate allure-reports
+cmd>rmdir /s /q allure-results
+cmd>pytest --alluredir=allure-results -s
+This will create allure-results
+cmd>allure serve allure-results
+
+npm install -g @playwright/mcp
+
+To commit and push to code to GitHub repository
+-----------------------------------------------------
+1. create a repository in the GitHub  and copy url
+2. go to mcp.json and add
+{
+  "servers": {
+    "playwright": {
+      "command": "playwright-mcp",
+      "args": []
+    },
+     "github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+      }
+    }
+
+
+the moment you add this 
+"github": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+
+it will ask you for authentication
+
+3. In the GitHub Copilot Chat window, switch to Agent mode.
+4. Activate the tool picker in the Chat window and enable one or more tools from the "github" MCP server.
+
+
+Then Give prompt as
+commit and push code to this repository "https://github.com/ramsrinisram/June2026_APITesting"
+
+and it will ask you to login into GitHub during run time and add the project to GitHub.
+
+to create and push new file
+-------------------------------------------------------------------------------------------
+create "test_ram.py" file in the project
+prompt: create new branch "RAM" and commit and push "test_ram.py" to this branch
+
+to pull file from repository
+---------------------------------
+prompt: create new folder the in the project level "NawFiles" and pull the file test_ram from repository
 
 
 
